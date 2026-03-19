@@ -398,6 +398,7 @@ defmodule SymphonyElixir.Linear.Client do
     Req.post(Config.settings!().tracker.endpoint,
       headers: headers,
       json: payload,
+      receive_timeout: 30_000,
       connect_options: [timeout: 30_000]
     )
   end
